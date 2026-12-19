@@ -108,7 +108,7 @@ esac
 
 if [[ -n "${branch}" ]]; then
   git fetch &>/dev/null
-  if ! git branch -r --contains | grep -Eq "(^|\s)origin/(${branch})$"; then
+  if ! grep -Eq "(^|\s)origin/(${branch})$" < <(git branch -r --contains); then
     git branch -r --contains
     bail "creating of release is only allowed on commits contained in branches that match the specified pattern '${branch}'"
   fi
