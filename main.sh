@@ -166,7 +166,7 @@ if [[ -n "${changelog}" ]]; then
   action_dir="${HOME}/.create-gh-release-action"
   mkdir -p -- "${action_dir}/bin"
   (
-    cd -- "${action_dir}/bin"
+    CDPATH='' cd -P -- "${action_dir}/bin"
     download_and_checksum "https://github.com/taiki-e/parse-changelog/releases/download/v${parse_changelog_version}/parse-changelog-${parse_changelog_target}.tar.gz" "${parse_changelog_hash}"
     tar xzf tmp
   )
