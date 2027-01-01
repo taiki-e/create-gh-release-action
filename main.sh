@@ -126,7 +126,7 @@ if [[ -n "${changelog}" ]]; then
     s390x) host_arch=s390x ;;
     *) host_arch=x86_64 ;;
   esac
-  case "$(uname -s)" in
+  case "${RUNNER_OS}" in
     Linux)
       parse_changelog_target=${host_arch}-unknown-linux-musl
       case "${host_arch}" in
@@ -144,7 +144,7 @@ if [[ -n "${changelog}" ]]; then
         *) bail "unrecognized host '${parse_changelog_target}'" ;;
       esac
       ;;
-    Darwin)
+    macOS)
       parse_changelog_target=${host_arch}-apple-darwin
       case "${host_arch}" in
         x86_64) parse_changelog_hash='af5b9bf13e26ab93492592fb3d86d591398a7ac921f54f3d0086dae109639d70' ;;
@@ -152,7 +152,7 @@ if [[ -n "${changelog}" ]]; then
         *) bail "unrecognized host '${parse_changelog_target}'" ;;
       esac
       ;;
-    MINGW* | MSYS* | CYGWIN* | Windows_NT)
+    Windows)
       exe=.exe
       parse_changelog_target=${host_arch}-pc-windows-msvc
       case "${host_arch}" in
@@ -161,7 +161,7 @@ if [[ -n "${changelog}" ]]; then
         *) bail "unrecognized host '${parse_changelog_target}'" ;;
       esac
       ;;
-    *) bail "unrecognized OS type '$(uname -s)'" ;;
+    *) bail "unrecognized runner.os '${RUNNER_OS}'" ;;
   esac
   action_dir="${HOME}/.create-gh-release-action"
   mkdir -p -- "${action_dir}/bin"

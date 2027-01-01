@@ -86,3 +86,4 @@ runs:
         INPUT_TOKEN: ${{ inputs.token }}
         INPUT_REF: ${{ inputs.ref }}
         DEFAULT_GITHUB_TOKEN: ${{ github.token }}
+        RUNNER_OS: ${{ runner.os }}
