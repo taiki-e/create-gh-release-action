@@ -79,6 +79,8 @@ jobs:
       contents: write # for taiki-e/create-gh-release-action
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (Optional) Path to changelog.
@@ -105,6 +107,8 @@ jobs:
       contents: write # for taiki-e/create-gh-release-action
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (Optional) Path to changelog.
@@ -138,6 +142,8 @@ jobs:
       contents: write # for taiki-e/create-gh-release-action
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (Optional)
@@ -172,6 +178,8 @@ jobs:
       contents: write # for taiki-e/create-gh-release-action
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: taiki-e/create-gh-release-action@v1
 ```
 
@@ -197,6 +205,8 @@ jobs:
       contents: write # for taiki-e/create-gh-release-action
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: taiki-e/create-gh-release-action@v1
         with:
           # (Optional) Path to changelog.
